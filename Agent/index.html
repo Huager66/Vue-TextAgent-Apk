@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="TextAgent — 移动端 AI 情感文案助手（Vue 3 + Vite）" />
+    <title>TextAgent</title>
+    <style>
+      /* 首屏占位：隧道/弱网下模块加载较慢，先显示这个，Vue 挂载后自动替换 */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #fff;
+      }
+      #app:empty {
+        min-height: 100%;
+      }
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #fff;
+        color: #9b9ba4;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      .boot-mark {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #7189ff 0%, #4d6bfe 55%, #3a52df 100%);
+        box-shadow: 0 8px 24px rgba(77, 107, 254, 0.3);
+        animation: boot-pulse 1.4s ease-in-out infinite;
+      }
+      .boot p {
+        margin: 0;
+      }
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.95;
+        }
+        50% {
+          transform: scale(1.06);
+          opacity: 1;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body,
+        .boot {
+          background: #17181c;
+        }
+        .boot {
+          color: #6f707a;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot">
+        <div class="boot-mark"></div>
+        <p>正在加载…</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,362 @@
+/* =========================================================
+   Agent — 全局样式 / 设计令牌
+   风格参考移动端 AI 对话应用：浅色为主，品牌色 #4d6bfe
+   ========================================================= */
+
+:root {
+  --brand: #4d6bfe;
+  --brand-strong: #3a57e8;
+  --brand-soft: rgba(77, 107, 254, 0.08);
+  --brand-border: rgba(77, 107, 254, 0.3);
+
+  --page-bg: #f1f2f5;
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --surface: #f4f5f7;
+  --surface-hover: #ebecf0;
+  --header-bg: rgba(255, 255, 255, 0.82);
+
+  --text: #1b1b20;
+  --text-2: #66666f;
+  --text-3: #9b9ba4;
+  --border: #ededf0;
+  --border-strong: #e0e0e6;
+
+  --user-bubble: #eff3ff;
+  --user-bubble-text: #1b2240;
+  --danger: #e5484d;
+  --code-bg: #f6f7f9;
+
+  /* 按住说话输入框：默认白底，文字偏黑但不是纯黑 */
+  --voice-bg: #ffffff;
+  --voice-fg: #303036;
+  --voice-placeholder: #4b4b52;
+  --voice-border: #e2e2e8;
+  --voice-link: #3a52df;
+  --voice-focus-ring: rgba(77, 107, 254, 0.14);
+
+  /* 对话区：视频原样展示，文字统一用白色 + 阴影保证可读 */
+  --video-fallback-bg: #0b1410;
+
+  --shadow-sm: 0 1px 2px rgba(16, 16, 24, 0.05);
+  --shadow-md: 0 10px 30px rgba(16, 16, 24, 0.1);
+  --shadow-lg: 0 24px 60px rgba(16, 16, 24, 0.18);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --page-bg: #0e0f12;
+  --bg: #17181c;
+  --bg-subtle: #1b1c21;
+  --surface: #23252b;
+  --surface-hover: #2b2e35;
+  --header-bg: rgba(23, 24, 28, 0.82);
+
+  --text: #ecedf1;
+  --text-2: #a0a1ab;
+  --text-3: #6f707a;
+  --border: #26282f;
+  --border-strong: #33363f;
+
+  --brand-soft: rgba(77, 107, 254, 0.16);
+  --brand-border: rgba(122, 144, 255, 0.34);
+
+  --user-bubble: #232a45;
+  --user-bubble-text: #e8ecff;
+  --code-bg: #1e2027;
+
+  --voice-bg: #f6f7f9;
+  --voice-fg: #303036;
+  --voice-placeholder: #4b4b52;
+  --voice-border: #e6e6ec;
+  --voice-link: #3a52df;
+  --voice-focus-ring: rgba(77, 107, 254, 0.16);
+
+  --video-fallback-bg: #0b1410;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+::selection {
+  background: rgba(77, 107, 254, 0.18);
+}
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+/* 通用图标按钮 */
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--text-2);
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* =========================================================
+   Markdown 正文样式（v-html 渲染，需保持全局）
+   ========================================================= */
+
+.md {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--text);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.md > *:first-child {
+  margin-top: 0;
+}
+
+.md > *:last-child {
+  margin-bottom: 0;
+}
+
+.md p {
+  margin: 0 0 10px;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin: 18px 0 8px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.md h1 {
+  font-size: 19px;
+}
+
+.md h2 {
+  font-size: 17px;
+}
+
+.md h3 {
+  font-size: 16px;
+}
+
+.md h4,
+.md h5,
+.md h6 {
+  font-size: 15px;
+}
+
+.md ul,
+.md ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.md li {
+  margin: 4px 0;
+}
+
+.md li::marker {
+  color: var(--text-3);
+}
+
+.md strong {
+  font-weight: 650;
+}
+
+.md em {
+  font-style: italic;
+  color: var(--text-2);
+}
+
+.md blockquote {
+  margin: 0 0 10px;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-2);
+}
+
+.md blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.md hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.md code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 1.5px 5px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  white-space: break-spaces;
+}
+
+.md .code-block {
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.md .code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+}
+
+.md .code-lang {
+  text-transform: lowercase;
+}
+
+.md .code-copy {
+  font-size: 11.5px;
+  color: var(--text-2);
+  padding: 3px 7px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.md .code-copy:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.md pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.md pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.md pre::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+}
+
+.md pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.md pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 1.68;
+  white-space: pre;
+}
+
+.md a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
